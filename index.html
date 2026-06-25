@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「水はどこから」重要語句ミニテスト</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+  background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 50%, #80deea 100%);
+  min-height: 100vh;
+  padding: 20px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+}
+h1 {
+  text-align: center;
+  color: #01579b;
+  font-size: 1.6em;
+  margin-bottom: 8px;
+  text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+}
+.subtitle {
+  text-align: center;
+  color: #0277bd;
+  font-size: 0.95em;
+  margin-bottom: 20px;
+}
+.intro-card {
+  background: white;
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  border-left: 5px solid #29b6f6;
+}
+.intro-card p {
+  font-size: 0.95em;
+  color: #333;
+  margin-bottom: 8px;
+}
+.intro-card .emoji-header {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: #01579b;
+  margin-bottom: 10px;
+}
+.progress-bar {
+  background: #e0e0e0;
+  border-radius: 20px;
+  height: 14px;
+  margin: 16px 0;
+  overflow: hidden;
+}
+.progress-fill {
+  background: linear-gradient(90deg, #4fc3f7, #0288d1);
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.5s ease;
+  width: 0%;
+}
+.progress-text {
+  text-align: center;
+  font-size: 0.85em;
+  color: #555;
+}
+.question-card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  display: none;
+}
+.question-card.active {
+  display: block;
+  animation: fadeIn 0.4s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.q-number {
+  display: inline-block;
+  background: #0288d1;
+  color: white;
+  font-size: 0.8em;
+  font-weight: bold;
+  padding: 3px 10px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+.q-category {
+  display: inline-block;
+  background: #e1f5fe;
+  color: #0277bd;
+  font-size: 0.75em;
+  padding: 2px 8px;
+  border-radius: 8px;
+  margin-left: 6px;
+}
+.q-text {
+  font-size: 1.05em;
+  color: #222;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.choice-btn {
+  background: #f5f5f5;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 0.95em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  color: #333;
+}
+.choice-btn:hover {
+  background: #e3f2fd;
+  border-color: #64b5f6;
+  transform: translateX(4px);
+}
+.choice-btn.correct {
+  background: #e8f5e9;
+  border-color: #4caf50;
+  color: #2e7d32;
+  font-weight: bold;
+}
+.choice-btn.wrong {
+  background: #fce4ec;
+  border-color: #ef5350;
+  color: #c62828;
+}
+.choice-btn.disabled {
+  pointer-events: none;
+}
+.feedback {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 0.9em;
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+.feedback.correct {
+  background: #e8f5e9;
+  border: 1px solid #a5d6a7;
+  color: #1b5e20;
+  display: block;
+}
+.feedback.wrong {
+  background: #fff3e0;
+  border: 1px solid #ffcc80;
+  color: #e65100;
+  display: block;
+}
+.feedback .fb-title {
+  font-weight: bold;
+  font-size: 1em;
+  margin-bottom: 6px;
+}
+.feedback .fb-explain {
+  line-height: 1.8;
+}
+.next-btn {
+  display: none;
+  margin-top: 14px;
+  background: linear-gradient(135deg, #29b6f6, #0288d1);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-size: 0.95em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.next-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px rgba(2,136,209,0.3);
+}
+.result-card {
+  background: white;
+  border-radius: 16px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  display: none;
+}
+.result-card.active {
+  display: block;
+  animation: fadeIn 0.5s ease;
+}
+.result-score {
+  font-size: 3em;
+  font-weight: bold;
+  color: #0288d1;
+  margin: 10px 0;
+}
+.result-message {
+  font-size: 1.1em;
+  color: #333;
+  margin-bottom: 20px;
+}
+.result-detail {
+  text-align: left;
+  background: #f5f5f5;
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 16px;
+  font-size: 0.9em;
+}
+.result-detail h3 {
+  color: #0277bd;
+  margin-bottom: 8px;
+}
+.result-detail ul {
+  list-style: none;
+  padding: 0;
+}
+.result-detail li {
+  padding: 4px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+.result-detail li:last-child {
+  border-bottom: none;
+}
+.result-detail .mark-correct {
+  color: #2e7d32;
+}
+.result-detail .mark-wrong {
+  color: #c62828;
+}
+.retry-btn {
+  margin-top: 20px;
+  background: linear-gradient(135deg, #66bb6a, #43a047);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 30px;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.retry-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px rgba(67,160,71,0.3);
+}
+.hint-box {
+  background: #fffde7;
+  border: 1px solid #fff59d;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  font-size: 0.85em;
+  color: #f57f17;
+}
+
+/* ===== 全問正解演出 ===== */
+#perfect-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  z-index: 99999;
+  overflow: hidden;
+  background: #000;
+}
+#perfect-overlay.active {
+  display: block;
+}
+#perfect-canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+}
+.perfect-text-container {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+}
+.perfect-text-container.show {
+  opacity: 1;
+  animation: perfectTextIn 1s ease forwards;
+}
+@keyframes perfectTextIn {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); filter: blur(20px); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); filter: blur(0); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: blur(0); }
+}
+.perfect-main-text {
+  font-size: 4em;
+  font-weight: 900;
+  color: #fff;
+  text-shadow:
+    0 0 8px #00e5ff,
+    0 0 16px rgba(0,229,255,0.5),
+    0 0 32px rgba(0,184,212,0.3),
+    0 0 48px rgba(0,145,234,0.15);
+  letter-spacing: 0.05em;
+  animation: glowPulse 2.5s ease-in-out infinite alternate;
+}
+@keyframes glowPulse {
+  from { text-shadow: 0 0 8px #00e5ff, 0 0 16px rgba(0,229,255,0.5), 0 0 32px rgba(0,184,212,0.3); }
+  to { text-shadow: 0 0 10px #76ff03, 0 0 20px rgba(100,221,23,0.4), 0 0 36px rgba(0,230,118,0.2); }
+}
+.perfect-sub-text {
+  font-size: 1.4em;
+  color: #b2ff59;
+  margin-top: 16px;
+  text-shadow: 0 0 10px #76ff03, 0 0 20px #64dd17;
+  font-weight: bold;
+}
+.perfect-skip-btn {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.4);
+  color: white;
+  padding: 10px 24px;
+  border-radius: 20px;
+  font-size: 0.85em;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.perfect-skip-btn.show {
+  opacity: 1;
+}
+.perfect-skip-btn:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+/* グリッチオーバーレイ */
+.glitch-layer {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  mix-blend-mode: screen;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>「水はどこから」重要語句ミニテスト</h1>
+  <p class="subtitle">小学4年生 社会科</p>
+
+  <div class="intro-card" id="intro">
+    <p class="emoji-header">このミニテストについて</p>
+    <p>社会科「水はどこから」で学んだ大切な言葉をかくにんするテストだよ。</p>
+    <p>まちがえても大丈夫！やさしい「かいせつ」がついているから、読んでしっかりおぼえよう。</p>
+    <p>全部で<strong>15問</strong>あるよ。がんばろう！</p>
+    <button class="next-btn" style="display:inline-block; margin-top:12px;" onclick="startQuiz()">スタート！</button>
+  </div>
+
+  <div id="quiz-area" style="display:none;">
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <p class="progress-text" id="progress-text">1 / 15</p>
+    <div id="questions-container"></div>
+  </div>
+
+  <div class="result-card" id="result-card">
+    <p style="font-size:1.5em;">おつかれさま！</p>
+    <div class="result-score" id="result-score"></div>
+    <p class="result-message" id="result-message"></p>
+    <div class="result-detail" id="result-detail"></div>
+    <button class="retry-btn" onclick="retryQuiz()">もう一回チャレンジ！</button>
+  </div>
+</div>
+
+<!-- 全問正解演出オーバーレイ -->
+<div id="perfect-overlay">
+  <canvas id="perfect-canvas"></canvas>
+  <div class="glitch-layer" id="glitch-layer"></div>
+  <div class="perfect-text-container" id="perfect-text">
+    <div class="perfect-main-text">PERFECT</div>
+    <div class="perfect-sub-text">きみは水はかせだ！</div>
+  </div>
+  <button class="perfect-skip-btn" id="perfect-skip" onclick="endPerfectShow()">とじる</button>
+</div>
+
+<script>
+const quizData = [
+  {
+    category: "しせつの名前",
+    question: "雨水をたくわえて、川の水の量をちょうせつするしせつを何という？",
+    choices: ["浄水場（じょうすいじょう）", "ダム", "配水池（はいすいち）", "取水ぜき（しゅすいぜき）"],
+    correct: 1,
+    hint: "山の中にある、大きなかべで水をせき止めるしせつだよ。",
+    explain: "「ダム」は山の中にあって、雨水をたくさんためておくしせつだよ。雨がたくさんふった時は水をため、雨が少ない時は水を流して、川の水の量をちょうせつしているんだ。わたしたちがいつでも水を使えるのは、ダムのおかげなんだね。"
+  },
+  {
+    category: "しせつの名前",
+    question: "川から水を取り入れるためのしせつを何という？",
+    choices: ["配水池（はいすいち）", "下水処理場（げすいしょりじょう）", "取水ぜき（しゅすいぜき）", "水源林（すいげんりん）"],
+    correct: 2,
+    hint: "「水を取る」＋「せき止める」で考えてみよう。",
+    explain: "「取水ぜき（しゅすいぜき）」は、川の水をせき止めて、浄水場に送る水を取り入れるしせつだよ。ここから取り入れた水が、浄水場できれいにされるんだ。「取水」は「水を取る」、「ぜき」は「せき止める」という意味だよ。"
+  },
+  {
+    category: "しせつの名前",
+    question: "取り入れた水をきれいにして、飲める水にするしせつを何という？",
+    choices: ["ダム", "浄水場（じょうすいじょう）", "下水処理場（げすいしょりじょう）", "配水池（はいすいち）"],
+    correct: 1,
+    hint: "「浄（きよい）」＋「水」＝きれいな水をつくる場所だよ。",
+    explain: "「浄水場（じょうすいじょう）」は、川から取り入れた水のよごれを取りのぞいて、安全に飲める水にするしせつだよ。「沈殿（ちんでん）」→「ろ過（ろか）」→「消毒（しょうどく）」の順番できれいにしていくんだ。"
+  },
+  {
+    category: "しせつの名前",
+    question: "浄水場できれいになった水を一時的にためて、各家庭に送り出すしせつを何という？",
+    choices: ["ダム", "取水ぜき（しゅすいぜき）", "配水池（はいすいち）", "水源林（すいげんりん）"],
+    correct: 2,
+    hint: "「配る」＋「水」＋「池」で考えてみよう。",
+    explain: "「配水池（はいすいち）」は、浄水場できれいになった水をためておいて、みんなの家や学校に送り出すしせつだよ。「配水」は「水を配る（くばる）」という意味。高い場所にあることが多くて、水が自然に流れていくようにくふうされているんだ。"
+  },
+  {
+    category: "しせつの名前",
+    question: "家庭や工場で使われたよごれた水をきれいにしてから川や海に流すしせつを何という？",
+    choices: ["浄水場（じょうすいじょう）", "配水池（はいすいち）", "ダム", "下水処理場（げすいしょりじょう）"],
+    correct: 3,
+    hint: "「下水」＝使ったあとの水。それを「処理」する場所だよ。",
+    explain: "「下水処理場（げすいしょりじょう）」は、家やお店で使ったよごれた水（下水）をきれいにするしせつだよ。微生物（びせいぶつ）の力を使ってよごれを分解し、きれいにしてから川や海にもどしているんだ。自然をよごさないための大切なしせつだね。"
+  },
+  {
+    category: "水の流れ",
+    question: "水がわたしたちに届くまでの正しい順番はどれ？",
+    choices: ["ダム → 浄水場 → 取水ぜき → 家庭", "取水ぜき → ダム → 配水池 → 家庭", "ダム → 取水ぜき → 浄水場 → 配水池 → 家庭", "浄水場 → ダム → 配水池 → 家庭"],
+    correct: 2,
+    hint: "ダムで水をためる → 川から水を取る → きれいにする → ためて送る → 家庭、の順番だよ。",
+    explain: "水がとどく順番は「ダム → 取水ぜき → 浄水場 → 配水池 → 家庭」だよ。まずダムで水をため、取水ぜきで川から水を取り入れ、浄水場できれいにして、配水池にためてから、水道管を通ってみんなの家にとどくんだ。この流れをしっかりおぼえよう！"
+  },
+  {
+    category: "水の流れ",
+    question: "家庭で使った水は、下水処理場できれいにされたあと、どこに流される？",
+    choices: ["もう一度、浄水場に送られる", "川や海に流される", "地下にしみこませる", "ダムにもどされる"],
+    correct: 1,
+    hint: "きれいにした水は、自然にもどすんだよ。",
+    explain: "下水処理場できれいにされた水は「川や海」に流されるよ。そして海の水は太陽の熱であたためられて「蒸発（じょうはつ）」し、雲になって雨をふらせる。その雨がまた川やダムにたまる。こうして水は自然の中でぐるぐるまわっている（循環している）んだ。"
+  },
+  {
+    category: "水のじゅんかん",
+    question: "海に流された水が、もう一度わたしたちのもとにもどってくるしくみを何という？",
+    choices: ["節水（せっすい）", "水のじゅんかん", "下水処理（げすいしょり）", "配水（はいすい）"],
+    correct: 1,
+    hint: "ぐるぐるまわることを「じゅんかん」というよ。",
+    explain: "「水のじゅんかん」とは、水がぐるぐるまわり続けるしくみのことだよ。家で使った水 → 下水処理場 → 川・海 → 蒸発（じょうはつ）→ 雲 → 雨 → ダム・川 → 浄水場 → 家…というように、水は地球の中でずっとまわり続けているんだ。だから水は「なくなる」のではなく「よごれる」ことが問題なんだね。"
+  },
+  {
+    category: "水のじゅんかん",
+    question: "海の水が空に上がっていくことを何という？",
+    choices: ["消毒（しょうどく）", "沈殿（ちんでん）", "蒸発（じょうはつ）", "ろ過（ろか）"],
+    correct: 2,
+    hint: "太陽の熱で水が気体（水蒸気）になることだよ。",
+    explain: "「蒸発（じょうはつ）」とは、水が太陽の熱であたためられて、目に見えない気体（水蒸気）になって空に上がっていくことだよ。上がった水蒸気は空で冷やされて雲になり、やがて雨になって地上にもどってくる。これが水のじゅんかんの大事なしくみなんだ。"
+  },
+  {
+    category: "はたらく人のくふう",
+    question: "浄水場では、水が安全かどうかをたしかめるために何をしている？",
+    choices: ["水をあたためている", "水質検査（すいしつけんさ）をしている", "水を冷やしている", "水に色をつけている"],
+    correct: 1,
+    hint: "「水の質（しつ）」を「検査（けんさ）」するんだよ。",
+    explain: "浄水場では「水質検査（すいしつけんさ）」をして、水が安全に飲めるかどうかをたしかめているよ。「水質」は水のきれいさやせいぶんのこと、「検査」はしらべることだよ。毎日何回もけんさをして、少しでもおかしいところがあればすぐに対応しているんだ。"
+  },
+  {
+    category: "はたらく人のくふう",
+    question: "浄水場では、24時間休まず安全な水をつくるために、どんな働き方をしている？",
+    choices: ["一人でずっと見はっている", "交代（こうたい）で働いている", "夜はきかいに任せている", "週に1回だけ働いている"],
+    correct: 1,
+    hint: "何人かで「かわりばんこ」に働くことだよ。",
+    explain: "浄水場で働く人たちは「交代（こうたい）」で働いているよ。水は夜も朝も関係なく使われるから、24時間ずっと安全な水をつくり続けなければならないんだ。だから何人かのグループで「かわりばんこ」に働いて、いつでも安全な水がとどくようにしてくれているんだね。"
+  },
+  {
+    category: "浄水場のしくみ",
+    question: "浄水場で水をきれいにする3つのステップの正しい順番はどれ？",
+    choices: ["消毒 → 沈殿 → ろ過", "ろ過 → 消毒 → 沈殿", "沈殿 → ろ過 → 消毒", "沈殿 → 消毒 → ろ過"],
+    correct: 2,
+    hint: "まずよごれを「しずめて」、次に「こして」、さいごに「ばいきんをやっつける」よ。",
+    explain: "浄水場では「沈殿（ちんでん）→ ろ過（ろか）→ 消毒（しょうどく）」の順番で水をきれいにするよ。「沈殿」は薬を入れてよごれをしずめること、「ろ過」は砂や砂利（じゃり）の層を通してこまかいよごれを取ること、「消毒」は塩素（えんそ）を入れてばいきんをやっつけることだよ。"
+  },
+  {
+    category: "水をたいせつに",
+    question: "水は使えばなくなってしまう、かぎりのあるものです。このようなものを何という？",
+    choices: ["下水（げすい）", "資源（しげん）", "節水（せっすい）", "循環（じゅんかん）"],
+    correct: 1,
+    hint: "石油や天然ガスなども同じよび方をするよ。",
+    explain: "「資源（しげん）」とは、わたしたちの生活に必要で、かぎりのあるもののことだよ。水も石油も電気も、使いすぎるとなくなったりよごれたりしてしまう大切な「資源」なんだ。だからむだ使いしないことが大切なんだね。"
+  },
+  {
+    category: "水をたいせつに",
+    question: "水をむだにしないように気をつけて使うことを何という？",
+    choices: ["配水（はいすい）", "取水（しゅすい）", "節水（せっすい）", "浄水（じょうすい）"],
+    correct: 2,
+    hint: "「節（せつ）」には「へらす・おさえる」という意味があるよ。",
+    explain: "「節水（せっすい）」とは、水をむだにしないように大切に使うことだよ。「節」には「おさえる・へらす」という意味があるんだ。たとえば、歯をみがくときにじゃ口をしめたり、おふろの残り湯をせんたくに使ったりすることが「節水」だよ。みんなが少しずつ気をつけるだけで、たくさんの水を守れるんだ。"
+  },
+  {
+    category: "水源林",
+    question: "森林が「水のふるさと」とよばれるのはなぜ？ 正しいものをえらぼう。",
+    choices: ["森林が水をよごすから", "森林の土が雨水をたくわえ、少しずつ川に流すから", "森林が海の水を集めるから", "森林の中にダムがあるから"],
+    correct: 1,
+    hint: "森の土はスポンジのように水をすいこむんだよ。",
+    explain: "森林（水源林）の土は、落ち葉がつもってふかふかになっていて、スポンジのように雨水をすいこむんだ。すいこんだ水は少しずつ地下を通って川に流れていくよ。だから大雨のときも洪水（こうずい）になりにくく、雨が少ないときも川の水がなくならないんだ。森林は「天然のダム」ともよばれているよ。"
+  }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answers = [];
+
+function startQuiz() {
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('quiz-area').style.display = 'block';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const container = document.getElementById('questions-container');
+  container.innerHTML = '';
+  const q = quizData[currentQuestion];
+  const card = document.createElement('div');
+  card.className = 'question-card active';
+  card.innerHTML = `
+    <span class="q-number">第${currentQuestion + 1}問</span>
+    <span class="q-category">${q.category}</span>
+    <div class="hint-box">${q.hint}</div>
+    <p class="q-text">${q.question}</p>
+    <div class="choices">
+      ${q.choices.map((c, i) => `<button class="choice-btn" onclick="selectAnswer(${i})">${c}</button>`).join('')}
+    </div>
+    <div class="feedback" id="feedback"></div>
+    <button class="next-btn" id="next-btn" onclick="nextQuestion()">${currentQuestion < quizData.length - 1 ? '次の問題へ' : '結果を見る'}</button>
+  `;
+  container.appendChild(card);
+  updateProgress();
+}
+
+function selectAnswer(index) {
+  const q = quizData[currentQuestion];
+  const buttons = document.querySelectorAll('.choice-btn');
+  const feedback = document.getElementById('feedback');
+  const nextBtn = document.getElementById('next-btn');
+  buttons.forEach((btn, i) => {
+    btn.classList.add('disabled');
+    if (i === q.correct) btn.classList.add('correct');
+    else if (i === index && index !== q.correct) btn.classList.add('wrong');
+  });
+  if (index === q.correct) {
+    score++;
+    answers.push({ correct: true, question: q.question });
+    feedback.className = 'feedback correct';
+    feedback.innerHTML = `<div class="fb-title">正解！すごいね！</div><div class="fb-explain">${q.explain}</div>`;
+  } else {
+    answers.push({ correct: false, question: q.question });
+    feedback.className = 'feedback wrong';
+    feedback.innerHTML = `<div class="fb-title">おしい！正解は「${q.choices[q.correct]}」だよ。</div><div class="fb-explain">${q.explain}</div>`;
+  }
+  nextBtn.style.display = 'inline-block';
+}
+
+function nextQuestion() {
+  currentQuestion++;
+  if (currentQuestion < quizData.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function updateProgress() {
+  const pct = ((currentQuestion) / quizData.length) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = `${currentQuestion + 1} / ${quizData.length}`;
+}
+
+function showResult() {
+  document.getElementById('quiz-area').style.display = 'none';
+  const isPerfect = (score === quizData.length);
+
+  if (isPerfect) {
+    startPerfectShow();
+  } else {
+    showNormalResult();
+  }
+}
+
+function showNormalResult() {
+  const resultCard = document.getElementById('result-card');
+  resultCard.classList.add('active');
+  const pct = Math.round((score / quizData.length) * 100);
+  document.getElementById('result-score').textContent = `${score} / ${quizData.length}（${pct}点）`;
+  let msg = '';
+  if (pct >= 80) msg = 'すばらしい！よく覚えているね。あと少しで完ぺきだ！';
+  else if (pct >= 60) msg = 'いい調子！まちがえたところをもう一度読んでみよう。';
+  else msg = 'まだまだこれから！かいせつを読んで、もう一回チャレンジしよう！';
+  document.getElementById('result-message').textContent = msg;
+  let detailHtml = '<h3>結果のまとめ</h3><ul>';
+  answers.forEach((a, i) => {
+    const mark = a.correct ? '<span class="mark-correct">○</span>' : '<span class="mark-wrong">×</span>';
+    detailHtml += `<li>${mark} 第${i+1}問：${quizData[i].category}</li>`;
+  });
+  detailHtml += '</ul>';
+  document.getElementById('result-detail').innerHTML = detailHtml;
+}
+
+function retryQuiz() {
+  currentQuestion = 0;
+  score = 0;
+  answers = [];
+  document.getElementById('result-card').classList.remove('active');
+  document.getElementById('quiz-area').style.display = 'block';
+  renderQuestion();
+}
+
+// ===== 全問正解演出エンジン =====
+let perfectAnimId = null;
+let particles = [];
+let glitchInterval = null;
+let flashCount = 0;
+
+function startPerfectShow() {
+  const overlay = document.getElementById('perfect-overlay');
+  overlay.classList.add('active');
+  const canvas = document.getElementById('perfect-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  // Phase 1: フラッシュ＋グリッチ（0〜2秒）
+  flashCount = 0;
+  doFlashSequence(overlay, () => {
+    // Phase 2: パーティクル爆発＋テキスト表示（2秒〜）
+    spawnParticles(canvas);
+    animateParticles(ctx, canvas);
+    startGlitchEffect();
+    setTimeout(() => {
+      document.getElementById('perfect-text').classList.add('show');
+    }, 400);
+    setTimeout(() => {
+      document.getElementById('perfect-skip').classList.add('show');
+    }, 2500);
+  });
+}
+
+function doFlashSequence(overlay, callback) {
+  // 目にやさしいバージョン：暗めのネオンカラーのみ、ゆっくり、少ない回数
+  const colors = ['#001a33', '#003344', '#002211', '#1a0033', '#000', '#002244', '#001a1a', '#000'];
+  let i = 0;
+  const flashInterval = setInterval(() => {
+    overlay.style.background = colors[i % colors.length];
+    i++;
+    if (i >= colors.length) {
+      clearInterval(flashInterval);
+      overlay.style.background = '#000';
+      callback();
+    }
+  }, 150);
+}
+
+function spawnParticles(canvas) {
+  particles = [];
+  const cx = canvas.width / 2;
+  const cy = canvas.height / 2;
+  const colors = ['#00e5ff', '#76ff03', '#ff1744', '#ffea00', '#d500f9', '#2979ff', '#00e676', '#ff6d00'];
+  for (let i = 0; i < 200; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 2 + Math.random() * 8;
+    particles.push({
+      x: cx,
+      y: cy,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      size: 2 + Math.random() * 5,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      life: 1,
+      decay: 0.005 + Math.random() * 0.01,
+      trail: []
+    });
+  }
+}
+
+function animateParticles(ctx, canvas) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // 背景のサイケデリックグラデーション
+  const time = Date.now() * 0.001;
+  const grad = ctx.createRadialGradient(
+    canvas.width/2 + Math.sin(time)*100, canvas.height/2 + Math.cos(time)*100, 0,
+    canvas.width/2, canvas.height/2, canvas.width * 0.7
+  );
+  grad.addColorStop(0, `hsla(${(time*50)%360}, 80%, 15%, 0.3)`);
+  grad.addColorStop(0.5, `hsla(${(time*50+120)%360}, 70%, 8%, 0.5)`);
+  grad.addColorStop(1, 'rgba(0,0,0,0.9)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // エネルギーリング
+  ctx.save();
+  ctx.translate(canvas.width/2, canvas.height/2);
+  for (let r = 0; r < 3; r++) {
+    ctx.beginPath();
+    const radius = 80 + r * 60 + Math.sin(time * 2 + r) * 20;
+    ctx.arc(0, 0, radius, 0, Math.PI * 2);
+    ctx.strokeStyle = `hsla(${(time*80 + r*120)%360}, 100%, 60%, ${0.3 - r*0.08})`;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // パーティクル描画
+  let aliveCount = 0;
+  particles.forEach(p => {
+    if (p.life <= 0) return;
+    aliveCount++;
+    p.trail.push({x: p.x, y: p.y});
+    if (p.trail.length > 8) p.trail.shift();
+
+    // トレイル描画
+    for (let t = 0; t < p.trail.length; t++) {
+      const alpha = (t / p.trail.length) * p.life * 0.5;
+      ctx.beginPath();
+      ctx.arc(p.trail[t].x, p.trail[t].y, p.size * 0.5, 0, Math.PI * 2);
+      ctx.fillStyle = p.color.replace(')', `, ${alpha})`).replace('rgb', 'rgba').replace('#', '');
+      // Hex to rgba for trail
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = p.color;
+      ctx.fill();
+    }
+    ctx.globalAlpha = p.life;
+
+    // メインパーティクル
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.shadowColor = p.color;
+    ctx.shadowBlur = 6;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vx *= 0.98;
+    p.vy *= 0.98;
+    p.vy += 0.02; // 微小重力
+    p.life -= p.decay;
+  });
+  ctx.globalAlpha = 1;
+
+  // 新しいパーティクルを追加し続ける（ゆっくり）
+  if (Math.random() < 0.3) {
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2;
+    const colors = ['#00e5ff', '#76ff03', '#ff1744', '#ffea00', '#d500f9', '#2979ff'];
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 1 + Math.random() * 4;
+    particles.push({
+      x: cx + (Math.random()-0.5)*100,
+      y: cy + (Math.random()-0.5)*100,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      size: 1 + Math.random() * 3,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      life: 1,
+      decay: 0.008 + Math.random() * 0.012,
+      trail: []
+    });
+  }
+
+  perfectAnimId = requestAnimationFrame(() => animateParticles(ctx, canvas));
+}
+
+function startGlitchEffect() {
+  const layer = document.getElementById('glitch-layer');
+  glitchInterval = setInterval(() => {
+    if (Math.random() < 0.12) {
+      const h = 3 + Math.random() * 15;
+      const y = Math.random() * 100;
+      const shift = (Math.random() - 0.5) * 8;
+      layer.style.background = `linear-gradient(transparent ${y}%, rgba(0,229,255,0.08) ${y}%, rgba(0,229,255,0.08) ${y + h/10}%, transparent ${y + h/10}%)`;
+      layer.style.transform = `translateX(${shift}px)`;
+      setTimeout(() => {
+        layer.style.background = 'transparent';
+        layer.style.transform = 'translateX(0)';
+      }, 80 + Math.random() * 80);
+    }
+  }, 200);
+}
+
+function endPerfectShow() {
+  if (perfectAnimId) cancelAnimationFrame(perfectAnimId);
+  if (glitchInterval) clearInterval(glitchInterval);
+  const overlay = document.getElementById('perfect-overlay');
+  overlay.classList.remove('active');
+  overlay.style.background = '#000';
+  document.getElementById('perfect-text').classList.remove('show');
+  document.getElementById('perfect-skip').classList.remove('show');
+  document.getElementById('glitch-layer').style.background = 'transparent';
+  particles = [];
+
+  // 通常の結果画面を表示（パーフェクト版）
+  const resultCard = document.getElementById('result-card');
+  resultCard.classList.add('active');
+  document.getElementById('result-score').textContent = `${score} / ${quizData.length}（100点）`;
+  document.getElementById('result-message').textContent = 'パーフェクト！きみは水はかせだ！テストもバッチリだね！';
+  let detailHtml = '<h3>結果のまとめ</h3><ul>';
+  answers.forEach((a, i) => {
+    detailHtml += `<li><span class="mark-correct">○</span> 第${i+1}問：${quizData[i].category}</li>`;
+  });
+  detailHtml += '</ul>';
+  document.getElementById('result-detail').innerHTML = detailHtml;
+}
+
+// ウィンドウリサイズ対応
+window.addEventListener('resize', () => {
+  const canvas = document.getElementById('perfect-canvas');
+  if (canvas) {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+});
+</script>
+</body>
+</html>
